@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>ABDO AI — مساعدك الذكي</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#18263d;--line:#293a56;--txt:#f5f7ff;--muted:#a8b5ca;--a:#716cff;--b:#9b5de5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#202b58 0,transparent 36%),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+.shell{max-width:900px;min-height:100vh;margin:auto;padding:16px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px 0 17px}
+.logo{height:46px;width:46px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-size:24px;font-weight:900}
+.brand{font-size:20px;font-weight:800}.tag{font-size:12px;color:var(--muted)}.online{margin-right:auto;color:#9de6bc;font-size:12px}.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#42d889;margin-left:7px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0}.welcome{text-align:center;margin:8px auto 25px;max-width:610px}.spark{font-size:38px;color:#c4c3ff}.welcome h1{font-size:clamp(27px,6vw,39px);margin:8px 0}.welcome p{color:var(--muted);line-height:1.9;margin:0}
+.suggestions{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:700px;width:100%;margin:0 auto 18px}.suggestion{background:var(--panel);border:1px solid var(--line);border-radius:15px;color:var(--txt);padding:14px;text-align:right;font:inherit;cursor:pointer}.suggestion:active{transform:scale(.99);border-color:var(--a)}.suggestion b{display:block}.suggestion small{color:var(--muted);display:block;margin-top:5px}
+.messages{display:none;flex-direction:column;gap:12px;max-width:720px;width:100%;margin:0 auto 18px;max-height:53vh;overflow:auto;padding:3px}.msg{max-width:90%;padding:13px 15px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:17px}.user{align-self:flex-start;background:#394ba7;border-bottom-left-radius:5px}.assistant{align-self:flex-end;background:var(--panel2);border:1px solid var(--line);border-bottom-right-radius:5px}.typing{color:var(--muted);font-size:13px}
+.composer{max-width:720px;width:100%;margin:0 auto;display:flex;gap:8px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:8px;box-shadow:0 14px 40px #0004}
+textarea{flex:1;min-height:48px;max-height:140px;resize:none;border:0;outline:0;background:transparent;color:var(--txt);font:inherit;padding:12px;line-height:1.5}textarea::placeholder{color:#8492aa}
+.send{width:48px;height:48px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--b));color:white;font-size:22px;cursor:pointer}.send:disabled{opacity:.5}
+.disclaimer{text-align:center;color:#8290a5;font-size:11px;line-height:1.7;margin:12px auto 0;max-width:700px}footer{text-align:center;color:#71809a;font-size:11px;padding:12px}
+@media(max-width:520px){.shell{padding:14px}.suggestions{grid-template-columns:1fr}.welcome{margin-bottom:20px}.msg{max-width:95%}}
+</style>
+</head>
+<body><div class="shell">
+<header><div class="logo">A</div><div><div class="brand">ABDO AI</div><div class="tag">Your Smart Assistant</div></div><div class="online">جاهز للمساعدة</div></header>
+<main>
+<section class="welcome" id="welcome"><div class="spark">✦</div><h1>أهلاً بيك في ABDO AI</h1><p>مساعدك الذكي للكتابة والأفكار والتعلّم وتنظيم شغلك. اكتب سؤالك وابدأ.</p></section>
+<section class="suggestions" id="suggestions">
+<button class="suggestion" data-q="ساعدني أكتب إعلان لمحل حلويات"><b>✍️ كتابة إعلان</b><small>منشورات وإعلانات جذابة</small></button>
+<button class="suggestion" data-q="اقترح عليّ أفكار مشروع صغير"><b>💡 أفكار مشاريع</b><small>أفكار عملية وخطوات تنفيذ</small></button>
+<button class="suggestion" data-q="اشرح لي الذكاء الاصطناعي ببساطة"><b>📚 تعلّم حاجة جديدة</b><small>شرح مبسّط خطوة بخطوة</small></button>
+<button class="suggestion" data-q="ساعدني أترجم جملة من العربية للإنجليزية"><b>🌐 ترجمة ومساعدة</b><small>ترجمة وصياغة وتحسين النصوص</small></button>
+</section>
+<section class="messages" id="messages" aria-live="polite"></section>
+<form class="composer" id="form"><textarea id="input" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="اكتب رسالتك"></textarea><button class="send" id="send" aria-label="إرسال">➤</button></form>
+<div class="disclaimer">قد تخطئ إجابات الذكاء الاصطناعي؛ راجع المعلومات المهمة قبل الاعتماد عليها.</div>
+</main><footer>ABDO AI © 2026</footer></div>
+<script>
+const $=id=>document.getElementById(id),form=$("form"),input=$("input"),messages=$("messages"),send=$("send");
+function add(text,role){const el=document.createElement("div");el.className="msg "+role;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+async function ask(text){text=text.trim();if(!text||send.disabled)return;$("welcome").style.display="none";$("suggestions").style.display="none";messages.style.display="flex";add(text,"user");input.value="";input.style.height="auto";send.disabled=true;const wait=add("جاري التفكير...","assistant typing");
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});const data=await r.json();wait.classList.remove("typing");wait.textContent=data.answer||data.error||"حصل خطأ غير متوقع."}
+catch{wait.classList.remove("typing");wait.textContent="مش قادر أوصل للخادم دلوقتي. تأكد إن الموقع منشور والخادم شغال."}
+finally{send.disabled=false;input.focus();messages.scrollTop=messages.scrollHeight}}
+form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.q)));
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});input.addEventListener("input",()=>{input.style.height="auto";input.style.height=Math.min(input.scrollHeight,140)+"px"});
+</script></body></html>
